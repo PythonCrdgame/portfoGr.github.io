@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sulaiman | 13 • Developer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+    :root {
+      --primary: #22c55e;
+    }
+
+    .tail-container {
+      font-family: 'Inter', system_ui, sans-serif;
+    }
+
+    .logo-font {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .hero-bg {
+      background: radial-gradient(at center bottom, #0a0a0a, #111111);
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav-link {
+      position: relative;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .nav-link:after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -2px;
+      left: 0;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover:after {
+      width: 100%;
+    }
+
+    .project-card {
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    
+    .project-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 30px 60px -15px rgb(34 197 94 / 0.3);
+    }
+
+    .typing {
+      overflow: hidden;
+      border-right: 3px solid #22c55e;
+      white-space: nowrap;
+      animation: typing 3.5s steps(40, end) forwards,
+                 blink 0.75s step-end infinite;
+    }
+
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 100% }
+    }
+    
+    @keyframes blink {
+      from, to { border-color: transparent }
+      50% { border-color: #22c55e }
+    }
+
+    .skill-bar {
+      height: 6px;
+      background: linear-gradient(90deg, #22c55e, #a855f7);
+      transition: width 2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+  </style>
+</head>
+<body class="tail-container bg-zinc-950 text-white overflow-x-hidden">
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-zinc-950/80 backdrop-blur-lg border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-emerald-400 to-violet-500 flex items-center justify-center text-xl font-bold logo-font shadow-lg shadow-emerald-500/30">
+          S
+        </div>
+        <div>
+          <span class="logo-font text-2xl font-semibold tracking-tighter">Sulaiman</span>
+          <span class="text-emerald-400 text-sm font-medium block -mt-1">13 • dev</span>
+        </div>
+      </div>
+
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <a href="#" onclick="downloadResume()" 
+           class="hidden sm:flex items-center gap-2 px-6 py-2.5 text-sm font-semibold border border-emerald-400 hover:bg-emerald-400 hover:text-black transition-all rounded-2xl">
+          <i class="fa-solid fa-download"></i>
+          Resume
+        </a>
+        
+        <button onclick="toggleMobileMenu()" 
+                class="md:hidden w-11 h-11 flex items-center justify-center rounded-2xl border border-white/20 hover:bg-white/10 transition-all">
+          <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- MOBILE MENU -->
+    <div id="mobile-menu" class="hidden md:hidden fixed inset-0 bg-zinc-950 z-40 pt-20 px-6">
+      <div class="flex flex-col gap-6 text-xl font-medium">
+        <a href="#about" onclick="toggleMobileMenu()" class="py-3 border-b border-white/10">About Me</a>
+        <a href="#skills" onclick="toggleMobileMenu()" class="py-3 border-b border-white/10">Skills</a>
+        <a href="#projects" onclick="toggleMobileMenu()" class="py-3 border-b border-white/10">Projects</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="py-3 border-b border-white/10">Contact</a>
+        
+        <div class="pt-6">
+          <a href="#" onclick="downloadResume();toggleMobileMenu()" 
+             class="block w-full py-4 text-center bg-emerald-400 text-black font-semibold rounded-3xl">
+            Download Resume
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="hero" class="hero-bg min-h-screen flex items-center relative">
+    <!-- Background decoration -->
+    <div class="absolute inset-0 overflow-hidden">
+      <div class="absolute top-20 left-10 w-96 h-96 bg-emerald-400/10 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-20 right-10 w-96 h-96 bg-violet-400/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 pt-20 relative z-10">
+      <div class="grid md:grid-cols-2 gap-12 items-center min-h-[calc(100vh-80px)]">
+        <div class="space-y-8">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-3xl bg-white/5 text-sm border border-white/10">
+            <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+            Available for fun collabs
+          </div>
+
+          <h1 class="text-7xl md:text-8xl font-bold tracking-tighter leading-none logo-font">
+            Hey, I'm <span class="bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 via-emerald-300 to-violet-400">Sulaiman</span>
+          </h1>
+
+          <div class="text-3xl md:text-4xl font-medium text-zinc-400">
+            A 13-year-old developer who turns <span id="typing" class="typing inline-block text-emerald-400 font-semibold">ideas into code</span>
+          </div>
+
+          <p class="max-w-md text-lg text-zinc-400">
+            I started coding at 10. Now I build websites, games, and tools that make people go "whoa". 
+            Currently learning React and loving every second of it.
+          </p>
+
+          <div class="flex flex-wrap gap-4">
+            <a href="#projects" 
+               class="px-8 py-4 bg-emerald-400 hover:bg-emerald-300 transition-all text-black font-semibold rounded-3xl flex items-center gap-3 group">
+              See my projects
+              <i class="fa-solid fa-arrow-right group-active:rotate-45 transition-transform"></i>
+            </a>
+            
+            <a href="#contact" 
+               class="px-8 py-4 border border-white/30 hover:border-white/60 transition-all font-medium rounded-3xl flex items-center gap-3">
+              Let's talk
+            </a>
+          </div>
+
+          <!-- Social icons -->
+          <div class="flex gap-6 text-2xl text-zinc-400">
+            <a href="https://github.com" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-github"></i></a>
+            <a href="https://x.com" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://instagram.com" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://youtube.com" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Right side visual -->
+        <div class="relative hidden md:block">
+          <div class="relative">
+            <!-- Main avatar -->
+            <div class="w-96 h-96 mx-auto relative">
+              <img src="https://picsum.photos/id/1011/800/800" 
+                   alt="Sulaiman" 
+                   class="w-full h-full object-cover rounded-3xl shadow-2xl shadow-emerald-500/30 border-4 border-white/10">
+              
+              <!-- Floating badges -->
+              <div class="absolute -top-6 -right-6 bg-zinc-900 border border-emerald-400 text-emerald-400 text-sm font-medium px-5 py-2 rounded-3xl flex items-center gap-2 shadow-xl">
+                <i class="fa-solid fa-code"></i>
+                200+ hours coding
+              </div>
+              
+              <div class="absolute -bottom-6 -left-6 glass border border-white/20 px-6 py-3 rounded-3xl text-center shadow-xl">
+                <div class="text-4xl font-bold text-emerald-400">13</div>
+                <div class="text-xs uppercase tracking-widest">years old</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-xs tracking-widest">
+      <div class="text-emerald-400">SCROLL TO EXPLORE</div>
+      <div class="w-px h-12 bg-gradient-to-b from-transparent via-emerald-400 to-transparent"></div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about" class="py-28 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-12 gap-16 items-center">
+        <div class="md:col-span-5">
+          <div class="sticky top-28">
+            <div class="uppercase text-emerald-400 text-sm font-semibold tracking-widest mb-3">CHAPTER 01</div>
+            <h2 class="text-6xl font-bold tracking-tighter logo-font leading-none mb-6">
+              The kid who<br>codes for fun
+            </h2>
+            <div class="h-1 w-24 bg-gradient-to-r from-emerald-400 to-violet-400"></div>
+          </div>
+        </div>
+        
+        <div class="md:col-span-7 space-y-8 text-lg text-zinc-300">
+          <p>
+            Hi! I'm Sulaiman, a 13-year-old from California who fell in love with coding when I was 10. 
+            What started as making silly games in Scratch quickly turned into building real websites and apps.
+          </p>
+          <p>
+            I spend most of my free time after school and homework learning new things. My current obsessions are 
+            React, Tailwind, and trying to make games that my friends actually want to play.
+          </p>
+          <p>
+            When I'm not at the computer, you can find me playing basketball, reading sci-fi books, or watching 
+            coding YouTubers and thinking "I can do that too!"
+          </p>
+
+          <div class="grid grid-cols-2 gap-8 pt-8 border-t border-white/10">
+            <div>
+              <div class="text-emerald-400 text-sm font-medium">CURRENTLY LEARNING</div>
+              <ul class="mt-4 space-y-3">
+                <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> React + Next.js</li>
+                <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> Three.js basics</li>
+                <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> Python Flask</li>
+              </ul>
+            </div>
+            <div>
+              <div class="text-emerald-400 text-sm font-medium">FAVORITE THINGS</div>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="px-4 py-2 bg-white/5 rounded-2xl text-sm">Minecraft Mods</span>
+                <span class="px-4 py-2 bg-white/5 rounded-2xl text-sm">Roblox Studio</span>
+                <span class="px-4 py-2 bg-white/5 rounded-2xl text-sm">Neon aesthetics</span>
+                <span class="px-4 py-2 bg-white/5 rounded-2xl text-sm">Cyberpunk books</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="py-28 bg-zinc-900">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <div class="uppercase text-violet-400 text-sm font-semibold tracking-widest">CHAPTER 02</div>
+        <h2 class="text-6xl font-bold tracking-tighter logo-font">Things I can build with</h2>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+        <!-- Skill 1 -->
+        <div class="glass border border-white/10 p-8 rounded-3xl group">
+          <div class="text-6xl mb-6 transition-transform group-hover:scale-110">🌐</div>
+          <h3 class="font-semibold text-2xl mb-1">HTML5</h3>
+          <div class="h-1 bg-white/10 rounded-full overflow-hidden mb-4">
+            <div class="skill-bar w-[95%]"></div>
+          </div>
+          <p class="text-sm text-zinc-400">My first love</p>
+        </div>
+
+        <!-- Skill 2 -->
+        <div class="glass border border-white/10 p-8 rounded-3xl group">
+          <div class="text-6xl mb-6 transition-transform group-hover:scale-110">🎨</div>
+          <h3 class="font-semibold text-2xl mb-1">CSS / Tailwind</h3>
+          <div class="h-1 bg-white/10 rounded-full overflow-hidden mb-4">
+            <div class="skill-bar w-[90%]"></div>
+          </div>
+          <p class="text-sm text-zinc-400">Making things beautiful</p>
+        </div>
+
+        <!-- Skill 3 -->
+        <div class="glass border border-white/10 p-8 rounded-3xl group">
+          <div class="text-6xl mb-6 transition-transform group-hover:scale-110">⚡</div>
+          <h3 class="font-semibold text-2xl mb-1">JavaScript</h3>
+          <div class="h-1 bg-white/10 rounded-full overflow-hidden mb-4">
+            <div class="skill-bar w-[85%]"></div>
+          </div>
+          <p class="text-sm text-zinc-400">The brain of the web</p>
+        </div>
+
+        <!-- Skill 4 -->
+        <div class="glass border border-white/10 p-8 rounded-3xl group">
+          <div class="text-6xl mb-6 transition-transform group-hover:scale-110">🐍</div>
+          <h3 class="font-semibold text-2xl mb-1">Python</h3>
+          <div class="h-1 bg-white/10 rounded-full overflow-hidden mb-4">
+            <div class="skill-bar w-[70%]"></div>
+          </div>
+          <p class="text-sm text-zinc-400">Automating everything</p>
+        </div>
+
+        <!-- Skill 5 -->
+        <div class="glass border border-white/10 p-8 rounded-3xl group">
+          <div class="text-6xl mb-6 transition-transform group-hover:scale-110">🎮</div>
+          <h3 class="font-semibold text-2xl mb-1">Game Dev</h3>
+          <div class="h-1 bg-white/10 rounded-full overflow-hidden mb-4">
+            <div class="skill-bar w-[60%]"></div>
+          </div>
+          <p class="text-sm text-zinc-400">Pygame &amp; Godot</p>
+        </div>
+
+        <!-- Skill 6 -->
+        <div class="glass border border-white/10 p-8 rounded-3xl group">
+          <div class="text-6xl mb-6 transition-transform group-hover:scale-110">📱</div>
+          <h3 class="font-semibold text-2xl mb-1">React</h3>
+          <div class="h-1 bg-white/10 rounded-full overflow-hidden mb-4">
+            <div class="skill-bar w-[45%]"></div>
+          </div>
+          <p class="text-sm text-zinc-400">Learning fast</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="py-28">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex justify-between items-end mb-16">
+        <div>
+          <div class="uppercase text-emerald-400 text-sm font-semibold tracking-widest">CHAPTER 03</div>
+          <h2 class="text-6xl font-bold tracking-tighter logo-font">Cool stuff I've built</h2>
+        </div>
+        <a href="#" onclick="alert('My GitHub is coming soon!')" 
+           class="hidden md:flex items-center gap-2 text-sm font-medium hover:text-emerald-400 transition-colors">
+          View all on GitHub 
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Project 1 -->
+        <div onclick="showProjectModal(1)" class="project-card glass border border-white/10 rounded-3xl overflow-hidden cursor-pointer">
+          <div class="h-56 bg-zinc-800 relative">
+            <img src="https://picsum.photos/id/201/800/600" class="w-full h-full object-cover" alt="EchoChat">
+            <div class="absolute top-4 right-4 bg-black/70 text-xs px-3 py-1 rounded-full">JS + Firebase</div>
+          </div>
+          <div class="p-8">
+            <div class="flex justify-between items-start">
+              <div>
+                <h3 class="text-2xl font-semibold mb-2">EchoChat</h3>
+                <p class="text-zinc-400 text-sm line-clamp-3">Real-time chat app with emojis, themes, and a fun typing indicator. My friends use it every day after school.</p>
+              </div>
+            </div>
+            <div class="mt-6 flex gap-2">
+              <span class="text-xs px-4 py-2 bg-white/5 rounded-2xl">React</span>
+              <span class="text-xs px-4 py-2 bg-white/5 rounded-2xl">Firebase</span>
+              <span class="text-xs px-4 py-2 bg-white/5 rounded-2xl">Tailwind</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div onclick="showProjectModal(2)" class="project-card glass border border-white/10 rounded-3xl overflow-hidden cursor-pointer">
+          <div class="h-56 bg-zinc-800 relative">
+            <img src="https://picsum.photos/id/237/800/600" class="w-full h-full object-cover" alt="Neon Snake">
+            <div class="absolute top-4 right-4 bg-black/70 text-xs px-3 py-1 rounded-full">Pygame</div>
+          </div>
+          <div class="p-8">
+            <div>
+              <h3 class="text-2xl font-semibold mb-2">Neon Snake</h3>
+              <p class="text-zinc-400 text-sm line-clamp-3">A super colorful retro snake game with power-ups, neon trails, and high-score saving. Beat my high score of 87!</p>
+            </div>
+            <div class="mt-6 flex gap-2">
+              <span class="text-xs px-4 py-2 bg-white/5 rounded-2xl">Python</span>
+              <span class="text-xs px-4 py-2 bg-white/5 rounded-2xl">Pygame</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div onclick="showProjectModal(3)" class="project-card glass border border-white/10 rounded-3xl overflow-hidden cursor-pointer">
+          <div class="h-56 bg-zinc-800 relative">
+            <img src="https://picsum.photos/id/180/800/600" class="w-full h-full object-cover" alt="Pixel Weather">
+            <div class="absolute top-4 right-4 bg-black/70 text-xs px-3 py-1 rounded-full">JS + API</div>
+          </div>
+          <div class="p-8">
+            <div>
+              <h3 class="text-2xl font-semibold mb-2">Pixel Weather</h3>
+              <p class="text-zinc-400 text-sm line-clamp-3">Beautiful weather dashboard with retro pixel art animations. I even added a "rain" button that makes it rain on the page.</p>
+            </div>
+            <div class="mt-6 flex gap-2">
+              <span class="text-xs px-4 py-2 bg-white/5 rounded-2xl">JavaScript</span>
+              <span class="text-xs px-4 py-2 bg-white/5 rounded-2xl">OpenWeather API</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT MODAL -->
+  <div id="project-modal" class="hidden fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-center justify-center p-6">
+    <div onclick="event.stopImmediatePropagation()" 
+         class="max-w-2xl w-full bg-zinc-900 rounded-3xl overflow-hidden">
+      <div id="modal-image" class="h-80 bg-zinc-800"></div>
+      
+      <div class="p-10">
+        <div class="flex justify-between items-start">
+          <div id="modal-title" class="text-4xl font-bold"></div>
+          <button onclick="closeModal()" class="text-3xl text-zinc-400 hover:text-white">×</button>
+        </div>
+        
+        <div id="modal-tech" class="flex gap-3 my-6"></div>
+        
+        <div id="modal-description" class="text-zinc-300 leading-relaxed text-lg"></div>
+        
+        <div class="mt-10 flex gap-4">
+          <button onclick="alert('Live demo would open here!')" 
+                  class="flex-1 py-4 bg-emerald-400 text-black font-semibold rounded-3xl hover:scale-105 transition-transform">
+            Live Demo
+          </button>
+          <button onclick="alert('Code is on my private GitHub for now 😊')" 
+                  class="flex-1 py-4 border border-white/30 font-medium rounded-3xl hover:bg-white/10 transition-colors">
+            View Code
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-28 bg-zinc-900">
+    <div class="max-w-3xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <div class="uppercase text-emerald-400 text-sm font-semibold tracking-widest">CHAPTER 04</div>
+        <h2 class="text-6xl font-bold tracking-tighter logo-font">Say hi!</h2>
+        <p class="mt-4 text-zinc-400 text-xl">I'm always happy to chat about code, games, or anything cool.</p>
+      </div>
+
+      <form id="contact-form" onsubmit="handleSubmit(event)" class="space-y-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-sm font-medium mb-3 text-zinc-400">Your name</label>
+            <input type="text" id="name" required 
+                   class="w-full bg-zinc-800 border border-white/10 focus:border-emerald-400 rounded-3xl px-7 py-6 outline-none transition-colors">
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-3 text-zinc-400">Email address</label>
+            <input type="email" id="email" required 
+                   class="w-full bg-zinc-800 border border-white/10 focus:border-emerald-400 rounded-3xl px-7 py-6 outline-none transition-colors">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium mb-3 text-zinc-400">Message</label>
+          <textarea id="message" rows="6" required placeholder="Tell me about your favorite project or just say hi :)"
+                    class="w-full bg-zinc-800 border border-white/10 focus:border-emerald-400 rounded-3xl px-7 py-6 outline-none resize-none transition-colors"></textarea>
+        </div>
+
+        <button type="submit"
+                class="w-full py-6 bg-gradient-to-r from-emerald-400 to-violet-400 text-black font-semibold text-lg rounded-3xl hover:scale-[1.02] transition-transform">
+          Send message
+        </button>
+      </form>
+
+      <!-- Success message -->
+      <div id="success-message" class="hidden text-center py-20">
+        <div class="inline-flex items-center justify-center w-20 h-20 bg-emerald-400/10 text-emerald-400 rounded-3xl mb-6">
+          <i class="fa-solid fa-check text-4xl"></i>
+        </div>
+        <h3 class="text-3xl font-semibold mb-2">Message received!</h3>
+        <p class="text-zinc-400">I'll reply as soon as I finish my homework 😄</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-black py-20 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-10">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-2xl bg-gradient-to-br from-emerald-400 to-violet-500 flex items-center justify-center text-xl font-bold logo-font">S</div>
+          <div class="logo-font text-3xl font-semibold">Sulaiman</div>
+        </div>
+
+        <div class="text-center md:text-right">
+          <p class="text-zinc-400">Made with ❤️ and lots of late-night coding</p>
+          <p class="text-xs text-zinc-500 mt-2">© 2026 Sulaiman • Age 13</p>
+        </div>
+
+        <div class="flex gap-6 text-2xl">
+          <a href="#" class="hover:text-emerald-400 transition-colors"><i class="fa-brands fa-github"></i></a>
+          <a href="#" class="hover:text-emerald-400 transition-colors"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" class="hover:text-emerald-400 transition-colors"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Tailwind config
+    tailwind.config = {
+      content: [],
+      theme: {
+        extend: {}
+      }
+    }
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        if (this.getAttribute('href') === '#') return;
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 100) {
+        nav.classList.add('py-3', 'shadow-2xl', 'shadow-black');
+      } else {
+        nav.classList.remove('py-3', 'shadow-2xl', 'shadow-black');
+      }
+    });
+
+    // Mobile menu
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('menu-icon');
+      menu.classList.toggle('hidden');
+      icon.classList.toggle('fa-bars');
+      icon.classList.toggle('fa-xmark');
+    }
+
+    // Fake resume download
+    function downloadResume() {
+      const link = document.createElement('a');
+      link.href = '#';
+      link.download = 'Sulaiman_Resume.pdf';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      alert("Resume would download here! (In real life I'd have a PDF)");
+    }
+
+    // Typing effect (already in HTML with CSS, but we can enhance)
+    function startTyping() {
+      const texts = [
+        "ideas into code",
+        "dreams into pixels",
+        "games that rock",
+        "websites that wow"
+      ];
+      let index = 0;
+      const typingEl = document.getElementById('typing');
+      
+      setInterval(() => {
+        typingEl.style.animation = 'none';
+        typingEl.offsetHeight; // trigger reflow
+        typingEl.textContent = texts[index];
+        typingEl.style.animation = 'typing 3.5s steps(40, end) forwards, blink 0.75s step-end infinite';
+        index = (index + 1) % texts.length;
+      }, 4500);
+    }
+
+    // Project modal
+    let currentProject = 0;
+
+    const projects = {
+      1: {
+        title: "EchoChat",
+        image: "https://picsum.photos/id/201/1200/800",
+        tech: ["React", "Firebase", "Tailwind", "Vite"],
+        description: "A beautiful real-time chat application I built for my friends. Features include emoji reactions, dark/light themes, typing indicators, and message history. We use it to coordinate after-school basketball games and share memes."
+      },
+      2: {
+        title: "Neon Snake",
+        image: "https://picsum.photos/id/237/1200/800",
+        tech: ["Python", "Pygame", "JSON"],
+        description: "A modern take on the classic Snake game with neon visuals, power-ups, particle effects, and online high-score saving. I spent two weeks perfecting the controls and making the trails look super cool."
+      },
+      3: {
+        title: "Pixel Weather",
+        image: "https://picsum.photos/id/180/1200/800",
+        tech: ["JavaScript", "OpenWeather API", "Canvas"],
+        description: "A fun weather app styled like an old Game Boy. It shows animated pixel art for different weather conditions and even lets you click to make it rain on the screen. My favorite part was making the little sun character wave."
+      }
+    };
+
+    function showProjectModal(id) {
+      const project = projects[id];
+      if (!project) return;
+
+      currentProject = id;
+      
+      document.getElementById('modal-image').innerHTML = `
+        <img src="${project.image}" class="w-full h-full object-cover">
+      `;
+      document.getElementById('modal-title').textContent = project.title;
+      
+      const techContainer = document.getElementById('modal-tech');
+      techContainer.innerHTML = project.tech.map(t => `
+        <span class="px-5 py-2 text-xs bg-white/10 rounded-2xl">${t}</span>
+      `).join('');
+      
+      document.getElementById('modal-description').textContent = project.description;
+      
+      document.getElementById('project-modal').classList.remove('hidden');
+      document.getElementById('project-modal').classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Close modal when clicking outside
+    document.getElementById('project-modal').addEventListener('click', function(e) {
+      if (e.target.id === 'project-modal') {
+        closeModal();
+      }
+    });
+
+    // Contact form
+    function handleSubmit(e) {
+      e.preventDefault();
+      
+      // Simple validation
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+      
+      if (name && email && message) {
+        // Show success
+        document.getElementById('contact-form').classList.add('hidden');
+        document.getElementById('success-message').classList.remove('hidden');
+        
+        // Reset form after 4 seconds
+        setTimeout(() => {
+          document.getElementById('contact-form').reset();
+          document.getElementById('contact-form').classList.remove('hidden');
+          document.getElementById('success-message').classList.add('hidden');
+        }, 4000);
+      }
+    }
+
+    // Keyboard escape for modal
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('project-modal');
+        if (!modal.classList.contains('hidden')) {
+          closeModal();
+        }
+      }
+    });
+
+    // Initialize everything
+    function init() {
+      startTyping();
+      
+      // Fake skill bar animation
+      setTimeout(() => {
+        document.querySelectorAll('.skill-bar').forEach(bar => {
+          bar.style.width = bar.style.width; // trigger animation
+        });
+      }, 800);
+      
+      // Make navbar transparent initially
+      console.log('%cPortfolio for Sulaiman loaded successfully! 🚀', 'color:#22c55e; font-family:monospace');
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>
